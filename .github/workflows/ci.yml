@@ -20,6 +20,9 @@ jobs:
 
       - name: Install dependencies
         run: uv sync
+      
+      - name: Install ruff and mypy
+        run: uv run pip install ruff mypy
         
       - name: Ruff format
         run: uv run python -m ruff format . --check
