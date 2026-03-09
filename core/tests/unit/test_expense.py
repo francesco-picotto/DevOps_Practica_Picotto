@@ -5,7 +5,7 @@ from core.expense import Expense
 from core.domain_error import (
     EmptyTitleError,
     InvalidAmountError,
-    InvalidExpenseDateError
+    InvalidExpenseDateError,
 )
 
 
@@ -28,10 +28,18 @@ def test_empty_title_raises_error():
 
 
 def test_negative_amount_raises_error():
-  with pytest.raises(InvalidAmountError):
-    Expense(id=1, title="Comida", amount=-5, description="", expense_date=date.today())
+    with pytest.raises(InvalidAmountError):
+        Expense(
+            id=1, title="Comida", amount=-5, description="", expense_date=date.today()
+        )
 
 
 def test_future_date_raises_error():
     with pytest.raises(InvalidExpenseDateError):
-        Expense(id=1, title="Comida", amount=10, description="", expense_date=date.today() + timedelta(days=1))
+        Expense(
+            id=1,
+            title="Comida",
+            amount=10,
+            description="",
+            expense_date=date.today() + timedelta(days=1),
+        )

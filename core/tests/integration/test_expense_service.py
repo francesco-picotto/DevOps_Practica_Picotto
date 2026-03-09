@@ -99,6 +99,7 @@ def test_remove_expense_reduces_total():
     assert len(remaining) == 1
     assert remaining[0].title == "Revista"
 
+
 def test_update_expense_partial_fields():
     service = create_service()
     service.create_expense("Camiseta", 15, "Ropa", date.today())
